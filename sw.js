@@ -1,5 +1,5 @@
 // Keeps the app on the phone so it opens without internet, and shows photos from the phone's own storage.
-const VERSION = '3';
+const VERSION = '4';
 const SHELL = 'shell-' + VERSION, ENGINE = 'engine-1';
 const shell = ['./', 'manifest.webmanifest', 'font-latin.woff2', 'font-latin-ext.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask.png'];
 // The large photo cut-out files rarely change, so an update of the app does not download them again.
