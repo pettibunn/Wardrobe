@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Update Wardrobe</title>
+<style>[hidden]{display:none!important}body{margin:0;padding:48px 24px;font:17px/1.5 system-ui,sans-serif;background:#fff;color:#3b0d18}h1{font-size:28px;line-height:1.2;margin:0 0 12px}a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:16px;background:#d9360f;color:#fff;font-weight:600;text-decoration:none}</style></head>
+<body><h1 id="h" role="status">Updating Wardrobe…</h1><p id="p">Keep this page open. Your clothes and photos stay on this phone.</p><a id="a" hidden>Open Wardrobe</a>
+<script>
+// Brings a phone that is stuck on an older version up to date. It only touches the app's own files, never the clothes.
+// Opened as //Wardrobe/update.html, so that an older version kept on the phone can't answer in its place.
+const $ = id => document.getElementById(id), root = location.origin + location.pathname.replace(/^\/+/, '/').replace(/[^/]*$/, ''), show = (h, p) => { $('h').textContent = h; $('p').textContent = p; };
+$('a').href = root;
+(async () => {
+  const s = navigator.serviceWorker; if (!s) throw new Error('no service worker');
+  const reg = await s.getRegistration(root);
+  if (!reg) { show('Wardrobe isn\u2019t on this phone\u2019s Chrome', 'Open this link on the phone, and in the browser, where you installed Wardrobe.'); $('a').hidden = false; return; }
+  await reg.update();
+  const w = reg.installing || reg.waiting;
+  if (w) await new Promise((yes, no) => { const t = setTimeout(() => no(new Error('slow')), 180000), f = () => { if (w.state === 'installed') w.postMessage('go'); if (w.state === 'activated') { clearTimeout(t); yes(); } if (w.state === 'redundant') { clearTimeout(t); no(new Error('failed')); } }; w.addEventListener('statechange', f); f(); });
+  const v = (await (await fetch(root + 'sw.js', { cache: 'no-store' })).text()).match(/VERSION = '(\d+)'/);
+  show('You\u2019re up to date', `Wardrobe is now on version ${v ? v[1] : ''}. Close the app completely if it is open, then open it again.`); $('a').hidden = false;
+})().catch(e => { console.warn(e); show('The update didn\u2019t finish', 'Check your internet, then open this link again. Nothing was changed. (' + e.message + ')'); });
+</script></body></html>
