@@ -1,7 +1,7 @@
 // Keeps the app on the phone so it opens without internet, and shows photos from the phone's own storage.
-const VERSION = '6'; // the same number as APP in index.html
+const VERSION = '7'; // the same number as APP in index.html
 const SHELL = 'shell-' + VERSION, ENGINE = 'engine-1';
-const shell = ['./', 'flat.js', 'manifest.webmanifest', 'font-latin.woff2', 'font-latin-ext.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask.png'];
+const shell = ['./', 'flat.js', 'net.js', 'manifest.webmanifest', 'font-latin.woff2', 'font-latin-ext.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask.png'];
 // The large photo cut-out files rarely change, so an update of the app does not download them again.
 const engine = ['cut/ort.wasm.min.js', 'cut/ort-wasm-simd-threaded.mjs', 'cut/ort-wasm-simd-threaded.wasm', 'cut/u2netp.wasm'];
 
